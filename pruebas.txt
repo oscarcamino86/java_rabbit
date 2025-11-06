@@ -1,0 +1,22 @@
+CLIENTES
+-id
+-apellidos
+-nombres
+-dni
+-correo
+-telefono
+
+      - SPRING_MAIL_USERNAME=4f76126313a5c7
+      - SPRING_MAIL_PASSWORD=156db222937197
+
+curl -X POST http://localhost:9100/api/users \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Juan Perez","email":"juan@example.com","phone":"123456789"}'
+
+
+$student1 = @{
+    nombre="Cristiano"; apellido="Ronaldo"; dni="20202020"
+    email="cristiano@test.com"; telefono="997654321"
+    fechaNacimiento="1994-01-15"; direccion="Lima 123"
+} | ConvertTo-Json
+Invoke-RestMethod -Uri "http://localhost:9100/api/students" -Method POST -Body $student1 -ContentType "application/json"
